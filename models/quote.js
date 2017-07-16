@@ -14,13 +14,13 @@ module.exports = function(sequelize, DataTypes) {
             }
         }
     }, {
-        // don't add the timestamp attributes (updatedAt, createdAt)
         timestamps: false,
-        // disable the modification of table names; By default, sequelize will automatically
-        // transform all passed model names (first parameter of define) into plural.
-        // if you don't want that, set the following
         freezeTableName: true
     });
+
+    quote.associate = function(models) {
+        models.quote.belongsTo(models.author, { foreignKey: "author_id", targetKey: "id" });
+    }
 
     return quote;
 }
