@@ -1,5 +1,4 @@
 import {
-  GraphQLList,
   GraphQLID,
   GraphQLString,
   GraphQLNonNull
@@ -9,13 +8,13 @@ import models from '../../../models/index.js';
 import Author from '../../types/author.js';
 
 export default {
-    type: new GraphQLList(Author),
+    type: Author,
     args: {
         id: {
-            type: new GraphQLNonNull(GraphQLID),
+            type: new GraphQLNonNull(GraphQLID)
         }
     },
     resolve(root, args) {
-        return models.author.findAll({where: args });
+        return models.author.findById(args.id);
     }
 };
